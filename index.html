@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filgood Capital</title>
+  <meta name="description" content="Filgood Capital is a UK-based proprietary quantitative research firm." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#0b3558"/>
+          <path d="M16 18h28v5H22v9h18v5H22v13h-6V18z" fill="#ffffff"/>
+          <path d="M36 46c7.2 0 12-4.4 12-11.2 0-1.6-.3-3-.8-4.3l-4.7 1.8c.3.8.5 1.6.5 2.5 0 4.1-2.8 6.4-7 6.4-3.1 0-5.4-1.4-6.4-3.8l-4.5 2.2C26.9 43.8 30.8 46 36 46z" fill="#6fb3dc"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Filgood Capital</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page"><span class="chev" aria-hidden="true">&rsaquo;</span>Home</a>
+        <a href="contact.html"><span class="chev" aria-hidden="true">&rsaquo;</span>Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="horizon-band" aria-hidden="true">
+    <svg class="horizon-svg" viewBox="0 0 1440 168" preserveAspectRatio="none">
+      <defs>
+        <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="1440" height="168" fill="url(#grid)" />
+      <path d="M0 132 L180 126 L360 112 L540 118 L720 96 L900 102 L1080 78 L1260 84 L1440 62 L1440 168 L0 168 Z" fill="rgba(255,255,255,0.05)" />
+      <path d="M0 132 L180 126 L360 112 L540 118 L720 96 L900 102 L1080 78 L1260 84 L1440 62" fill="none" stroke="rgba(130,192,230,0.42)" stroke-width="1.5" />
+    </svg>
+  </section>
+
+  <main id="main-content" class="site-main">
+    <div class="split-grid">
+      <section class="prose" aria-labelledby="welcome-heading">
+        <h1 id="welcome-heading">Welcome to Filgood Capital</h1>
+        <p>
+          Filgood Capital is a United Kingdom-based proprietary quantitative research firm.
+        </p>
+        <p>
+          We apply scientific and statistical methods to the systematic study of global financial markets across asset classes and geographies. Our focus is on developing rigorous, uncorrelated approaches to market research and evaluation.
+        </p>
+        <p class="muted-note">
+          Filgood Capital operates strictly on a proprietary basis and does not solicit or manage external retail capital.
+        </p>
+      </section>
+
+      <aside class="portal-box" aria-labelledby="portal-heading">
+        <h2 id="portal-heading">Partner Login</h2>
+        <p class="portal-lead">
+          If you are an authorised partner with a login and password, you may access private portions of this website.
+        </p>
+
+        <form class="portal-form" id="portalForm" novalidate>
+          <div class="field-group">
+            <label class="sr-only" for="inUsr">Username</label>
+            <input class="text-input" type="text" id="inUsr" name="username" autocomplete="username" placeholder="Username" />
+          </div>
+
+          <div class="field-group">
+            <label class="sr-only" for="inPwd">Password</label>
+            <input class="text-input" type="password" id="inPwd" name="password" autocomplete="current-password" placeholder="Password" />
+          </div>
+
+          <label class="checkbox-row" for="chkTerms">
+            <input type="checkbox" id="chkTerms" />
+            <span>I acknowledge that I am an authorised partner of Filgood Capital and am permitted to access restricted sections of this website.</span>
+          </label>
+
+          <div class="actions-row">
+            <button type="submit" class="btn-primary">Login</button>
+            <span class="portal-status" id="portalMsg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="disclosures">
+    <div class="footer-inner">
+      <p>&copy; 2026 Filgood Capital. All rights reserved.</p>
+      <p>
+        Filgood Capital operates strictly on a proprietary basis in the United Kingdom. Nothing on this website constitutes investment advice, a financial promotion, an offer, or a solicitation.
+      </p>
+      <p><a href="contact.html#regulatory">Regulatory Notice</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("portalForm");
+      var msg = document.getElementById("portalMsg");
+      if (!form || !msg) return;
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var user = document.getElementById("inUsr").value.trim();
+        var pwd = document.getElementById("inPwd").value;
+        var terms = document.getElementById("chkTerms").checked;
+        if (!user || !pwd) {
+          msg.textContent = "Please fill in your username and password.";
+        } else if (!terms) {
+          msg.textContent = "Please confirm authorised partner status.";
+        } else {
+          msg.textContent = "Account Not Found";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
