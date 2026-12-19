@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Filgood Capital emblem">
-  <rect width="64" height="64" rx="4" fill="#0b3558"/>
-  <path d="M16 18h28v5H22v9h18v5H22v13h-6V18z" fill="#ffffff"/>
-  <path d="M36 46c7.2 0 12-4.4 12-11.2 0-1.6-.3-3-.8-4.3l-4.7 1.8c.3.8.5 1.6.5 2.5 0 4.1-2.8 6.4-7 6.4-3.1 0-5.4-1.4-6.4-3.8l-4.5 2.2C26.9 43.8 30.8 46 36 46z" fill="#6fb3dc"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Filgood Capital">
+  <rect width="128" height="128" rx="14" fill="#0A0A0C"/>
+  <g transform="translate(24 19) scale(0.86)" fill="#FFFFFF">
+    <path d="M30 0 H100 L78 22 H21 V61 H0 V30 Z"/>
+    <path d="M40 42 H78 L59 61 H21 Z"/>
+    <path d="M21 61 V100 H0 V82 Z"/>
+  </g>
 </svg>
