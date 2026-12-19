@@ -4,8 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Filgood Capital</title>
-  <meta name="description" content="Filgood Capital is a UK-based proprietary quantitative research firm." />
+  <meta name="description" content="Filgood Capital is a United Kingdom-based proprietary quantitative research firm." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -31,80 +34,59 @@
     </div>
   </header>
 
-  <section class="horizon-band" aria-hidden="true">
-    <svg class="horizon-svg" viewBox="0 0 1440 128" preserveAspectRatio="none">
-      <defs>
-        <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
-        </pattern>
-      </defs>
-      <rect width="1440" height="128" fill="url(#grid)" />
-      <path d="M0 102 L220 96 L440 84 L660 88 L880 70 L1100 74 L1320 56 L1440 48 L1440 128 L0 128 Z" fill="rgba(255,255,255,0.035)" />
-      <path d="M0 102 L220 96 L440 84 L660 88 L880 70 L1100 74 L1320 56 L1440 48" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.25" />
-    </svg>
-  </section>
-
   <main id="main-content" class="site-main">
-    <div class="split-grid">
-      <section class="prose" aria-labelledby="welcome-heading">
+    <div class="two-col">
+      <section class="col-prose" aria-labelledby="welcome-heading">
         <h1 id="welcome-heading">Welcome to Filgood Capital</h1>
-        <p>
-          Filgood Capital is a United Kingdom-based proprietary quantitative research firm.
-        </p>
-        <p>
-          We apply scientific and statistical methods to the systematic study of global financial markets across asset classes and geographies. Our focus is on developing rigorous, uncorrelated approaches to market research and evaluation.
-        </p>
-        <p class="muted-note">
-          Filgood Capital operates strictly on a proprietary basis and does not solicit or manage external retail capital.
-        </p>
+        <p>Filgood Capital is a United Kingdom-based proprietary quantitative research firm.</p>
+        <p>We apply scientific and statistical methods to the systematic study of global financial markets across asset classes and geographies. Our focus is on developing rigorous, uncorrelated approaches to market research and evaluation.</p>
+        <p class="quiet-note">Filgood Capital operates strictly on a proprietary basis and does not solicit or manage external retail capital.</p>
       </section>
 
-      <aside class="portal-box" aria-labelledby="portal-heading">
+      <aside class="col-login" aria-labelledby="portal-heading">
         <h2 id="portal-heading">Partner Login</h2>
-        <p class="portal-lead">
-          If you are an authorised partner with a login and password, you may access private portions of this website.
-        </p>
+        <p class="login-lead">If you are an authorised partner and have a login and password,<br />you can access additional, secure portions of our website.</p>
 
-        <form class="portal-form" id="portalForm" novalidate>
-          <div class="field-group">
+        <form id="portalForm" novalidate>
+          <div class="login-row">
             <label class="sr-only" for="inUsr">Username</label>
-            <input class="text-input" type="text" id="inUsr" name="username" autocomplete="username" placeholder="Username" />
+            <input class="login-input" type="text" id="inUsr" name="username" autocomplete="username" placeholder="Username" />
           </div>
 
-          <div class="field-group">
+          <div class="login-row">
             <label class="sr-only" for="inPwd">Password</label>
-            <input class="text-input" type="password" id="inPwd" name="password" autocomplete="current-password" placeholder="Password" />
+            <input class="login-input" type="password" id="inPwd" name="password" autocomplete="current-password" placeholder="Password" />
           </div>
 
-          <label class="checkbox-row" for="chkTerms">
+          <label class="login-check" for="chkTerms">
             <input type="checkbox" id="chkTerms" />
-            <span>I acknowledge that I am an authorised partner of Filgood Capital and am permitted to access restricted sections of this website.</span>
+            <span>I acknowledge that I am an authorised partner and am permitted by Filgood Capital to access the private sections of this website.</span>
           </label>
 
-          <div class="actions-row">
-            <button type="submit" class="btn-primary">Login</button>
+          <div class="login-actions">
+            <button type="submit" class="btn-login">LOGIN</button>
             <span class="portal-status" id="portalMsg" role="status" aria-live="polite"></span>
           </div>
+
+          <a class="forgot-link" href="#" id="pwdReset">Forgot your Password?</a>
         </form>
       </aside>
     </div>
   </main>
 
   <footer class="site-footer" id="disclosures">
-    <div class="footer-inner">
-      <p>&copy; 2026 Filgood Capital. All rights reserved.</p>
-      <p>
-        Filgood Capital operates strictly on a proprietary basis in the United Kingdom. Nothing on this website constitutes investment advice, a financial promotion, an offer, or a solicitation.
-      </p>
-      <p><a href="contact.html#regulatory">Regulatory Notice</a></p>
-    </div>
+    <p>&copy; 2026 Filgood Capital. All rights reserved.</p>
+    <p>Filgood Capital operates strictly on a proprietary basis in the United Kingdom. Nothing on this website constitutes investment advice, a financial promotion, an offer, or a solicitation.</p>
+    <p><a href="contact.html#regulatory">Regulatory Disclosures</a></p>
   </footer>
 
   <script>
     (function () {
       var form = document.getElementById("portalForm");
       var msg = document.getElementById("portalMsg");
+      var resetLink = document.getElementById("pwdReset");
       if (!form || !msg) return;
+
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var user = document.getElementById("inUsr").value.trim();
@@ -118,6 +100,18 @@
           msg.textContent = "Account Not Found";
         }
       });
+
+      if (resetLink) {
+        resetLink.addEventListener("click", function (event) {
+          event.preventDefault();
+          var user = document.getElementById("inUsr").value.trim();
+          if (!user) {
+            msg.textContent = "Please enter your username first.";
+          } else {
+            msg.textContent = "Account Not Found";
+          }
+        });
+      }
     })();
   </script>
 </body>
